@@ -648,37 +648,28 @@ function PageHome(view) {
   const g = id => GAMES.find(x => x.id === id);
   const games8 = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(g).filter(Boolean);
   const main = ['pulsa', 'data', 'pln', 'ewallet'].map(svc);
-  const rest = PPOB.filter(x => !main.includes(x));
   const steps = [['Pilih layanan', 'Pulsa, data, token, tagihan, atau game.'], ['Isi nomor atau ID', 'Cek sekali lagi biar nggak salah kirim.'], ['Scan QRIS', 'Tekan Saya Sudah Bayar, simpan nomor invoicenya.'], ['Tunggu diproses', 'Admin cek pembayaranmu, lalu pesananmu diproses.']];
   view.innerHTML = `
-  <section class="es-hero" aria-labelledby="h1"><div class="wrap es-hero__in">
+  <section class="es-hero" aria-labelledby="h1">
+    <svg class="es-ombak" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C180 70 330 200 560 190S980 150 1140 130 1340 70 1440 20V220H0z" fill="#0A7C88" opacity=".16"/><path d="M0 160C200 130 360 220 620 210S1080 200 1220 160 1380 120 1440 100V220H0z" fill="#12A9B4" opacity=".3"/></svg>
+    <div class="wrap es-hero__in">
     <div class="es-hero__txt">
       <p class="es-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-2 8 10-13h-7z" fill="#FFC928"/></svg>Konter Pulsa &amp; Top Up Online</p>
-      <h1 id="h1">Mampir ke konter, <span><em>dari rumah aja.</em></span></h1>
-      <p class="es-lead">Pulsa, kuota, token PLN, saldo e-wallet, sampai diamond game. Harganya kelihatan dulu, bayar pakai QRIS.</p>
-      <div class="es-cta"><a class="es-btn" href="/isi-ulang">Mulai Transaksi ${ui('arrow', 19)}</a><a class="es-btn es-btn--line" href="/topup">${ui('game', 22)}Top Up Game</a></div>
-      <ul class="es-feat">
-        <li><span>${ui('tag', 22)}</span><div><b>Harga Jelas</b><small>Terlihat di awal</small></div></li>
-        <li><span>${ppobIcon('ewallet', 26)}</span><div><b>Bayar QRIS</b><small>Semua e-wallet</small></div></li>
-        <li><span>${ui('receipt', 22)}</span><div><b>Tanpa Akun</b><small>Langsung pesan</small></div></li>
-      </ul>
+      <h1 id="h1">Semua Kebutuhan Digitalmu, <span><em>Bisa di Sini.</em></span></h1>
+      <p class="es-lead">Isi pulsa, paket data, token listrik, e-wallet, top up game, dan berbagai tagihan lainnya. Harga kelihatan dulu, bayar pakai QRIS.</p>
     </div>
-    <div class="es-stage">
-      <i class="es-ring" aria-hidden="true"></i><i class="es-alas" aria-hidden="true"></i>
-      <div class="es-hp">
-        <div class="es-hp__top"><i class="es-hp__island" aria-hidden="true"></i><p>${logoMark(38)}<b>Essentia</b></p><small>Hai, mau isi apa?</small></div>
-        <ul>${main.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${s.id === 'ewallet' ? 'E-Wallet' : esc(s.short || s.name)}</b></a></li>`).join('')}
-          <li><a href="/topup"><span>${ui('game', 30)}</span><b>Top Up Game</b></a></li><li><a href="/isi-ulang"><span>${ui('grid', 28)}</span><b>Lainnya</b></a></li></ul>
-      </div>
-      <span class="es-fly es-fly--a" aria-hidden="true">${ppobIcon('pln', 40)}</span>
-      <span class="es-fly es-fly--b" aria-hidden="true">${ppobIcon('inet', 40)}</span>
-      <span class="es-fly es-fly--c" aria-hidden="true">${ui('game', 40)}</span>
-      <span class="es-fly es-fly--d" aria-hidden="true">${ppobIcon('ewallet', 40)}</span>
-    </div>
-  </div></section>
+    <div class="es-art"><img src="/hero/es-layanan.webp" alt="Layanan Essentia: Pulsa, Paket Data, Token PLN, E-Wallet, Top Up Game, dan Tagihan Lainnya" width="1436" height="1086" fetchpriority="high"></div>
+    <div class="es-cta"><a class="es-btn" href="/isi-ulang">${ppobIcon('pln', 24)}Mulai Transaksi Sekarang ${ui('arrow', 19)}</a><button type="button" class="es-btn es-btn--line" id="es-all">${ui('grid', 22)}Lihat Semua Layanan</button></div>
+  </div>
+  <ul class="wrap es-feat">
+    <li>${ui('tag', 34)}<div><b>Harga Jelas</b><small>Terlihat sebelum bayar</small></div></li>
+    <li>${ppobIcon('ewallet', 40)}<div><b>Bayar QRIS</b><small>E-wallet &amp; m-banking</small></div></li>
+    <li>${ui('grid', 34)}<div><b>Layanan Lengkap</b><small>Dari kebutuhan harian sampai hiburan</small></div></li>
+    <li>${ui('help', 34)}<div><b>Ada Bantuan</b><small>Setiap hari 08.00–22.00 WIB</small></div></li>
+  </ul></section>
 
-  <section class="wrap es-sec" aria-labelledby="h-srv"><header class="es-h"><h2 id="h-srv">Tagihan &amp; lainnya</h2><a href="/isi-ulang">Semua layanan ${ui('arrow', 16)}</a></header>
-    <ul class="es-tags">${rest.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${esc(s.short || s.name)}</b><small>${esc(s.desc)}</small></a></li>`).join('')}</ul></section>
+  <section class="wrap es-sec" aria-labelledby="h-srv"><header class="es-h"><h2 id="h-srv">Semua layanan</h2></header>
+    <ul class="es-tags">${PPOB.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${esc(s.short || s.name)}</b><small>${esc(s.desc)}</small></a></li>`).join('')}</ul></section>
 
   <section class="wrap es-sec" aria-labelledby="h-game"><header class="es-h"><h2 id="h-game">Rak game</h2><a href="/topup">Semua game ${ui('arrow', 16)}</a></header>
     <ul class="es-games">${games8.map(x => `<li><a href="${Catalog.href(x)}"><img src="/games/${x.id}.jpg" alt="" width="128" height="128" loading="lazy"><b>${esc(x.name)}</b><small>mulai ${rp(minPrice(x))}</small></a></li>`).join('')}</ul></section>
@@ -692,6 +683,7 @@ function PageHome(view) {
     <div class="es-tanya" aria-labelledby="h-faq"><header class="es-h"><h2 id="h-faq">Yang sering ditanyain</h2><a href="/bantuan">Bantuan ${ui('arrow', 16)}</a></header>
       <div class="faq">${FAQ.slice(0, 6).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('')}</div></div>
   </section>`;
+  $('#es-all', view).addEventListener('click', () => $('#h-srv', view).scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth', block: 'center' }));
   $('#es-cek', view).addEventListener('submit', e => {
     e.preventDefault();
     const q = $('#es-q', view).value.trim().replace(/\s+/g, '').toUpperCase();
