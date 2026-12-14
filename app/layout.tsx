@@ -27,8 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={`${baloo.variable} ${nunito.variable}`}>
       <body>
+        <link rel="preload" as="image" href="/hero/es-layanan.webp" />
         {children}
-        <Script src="/essentiateknologi.js?v=3" strategy="afterInteractive" />
+        <Script src="/essentiateknologi.js?v=4" strategy="afterInteractive" />
       </body>
     </html>
   );
