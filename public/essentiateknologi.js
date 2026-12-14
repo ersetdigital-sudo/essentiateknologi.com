@@ -653,13 +653,27 @@ function PageHome(view) {
   view.innerHTML = `
   <section class="es-hero" aria-labelledby="h1"><div class="wrap es-hero__in">
     <div class="es-hero__txt">
-      <h1 id="h1">Mampir ke konter, <span>dari rumah aja.</span></h1>
-      <p>Pulsa, kuota, token PLN, dan saldo e-wallet. Harganya kelihatan dulu, bayar pakai QRIS, tanpa biaya admin.</p>
-      <div class="es-cta"><a class="es-btn" href="/isi-ulang">Pulsa &amp; Tagihan ${ui('arrow', 18)}</a><a class="es-btn es-btn--line" href="/topup">Top Up Game</a></div>
+      <p class="es-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-2 8 10-13h-7z" fill="#FFC928"/></svg>Konter Pulsa &amp; Top Up Online</p>
+      <h1 id="h1">Mampir ke konter, <span><em>dari rumah aja.</em></span></h1>
+      <p class="es-lead">Pulsa, kuota, token PLN, saldo e-wallet, sampai diamond game. Harganya kelihatan dulu, bayar pakai QRIS.</p>
+      <div class="es-cta"><a class="es-btn" href="/isi-ulang">Mulai Transaksi ${ui('arrow', 19)}</a><a class="es-btn es-btn--line" href="/topup">${ui('game', 22)}Top Up Game</a></div>
+      <ul class="es-feat">
+        <li><span>${ui('tag', 22)}</span><div><b>Harga Jelas</b><small>Terlihat di awal</small></div></li>
+        <li><span>${ppobIcon('ewallet', 26)}</span><div><b>Bayar QRIS</b><small>Semua e-wallet</small></div></li>
+        <li><span>${ui('receipt', 22)}</span><div><b>Tanpa Akun</b><small>Langsung pesan</small></div></li>
+      </ul>
     </div>
-    <div class="es-kartu">
-      <p class="es-kartu__h">${logoMark(48)}<span><b>Essentia</b><small>Mau isi yang mana?</small></span></p>
-      <ul>${main.map(s => `<li><a href="${Catalog.href(s)}">${ppobIcon(s.icon, 32)}<b>${s.id === 'ewallet' ? 'E-Wallet' : esc(s.short || s.name)}</b><small>mulai ${rp(minPrice(s))}</small></a></li>`).join('')}</ul>
+    <div class="es-stage">
+      <i class="es-ring" aria-hidden="true"></i><i class="es-alas" aria-hidden="true"></i>
+      <div class="es-hp">
+        <div class="es-hp__top"><i class="es-hp__island" aria-hidden="true"></i><p>${logoMark(38)}<b>Essentia</b></p><small>Hai, mau isi apa?</small></div>
+        <ul>${main.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${s.id === 'ewallet' ? 'E-Wallet' : esc(s.short || s.name)}</b></a></li>`).join('')}
+          <li><a href="/topup"><span>${ui('game', 30)}</span><b>Top Up Game</b></a></li><li><a href="/isi-ulang"><span>${ui('grid', 28)}</span><b>Lainnya</b></a></li></ul>
+      </div>
+      <span class="es-fly es-fly--a" aria-hidden="true">${ppobIcon('pln', 40)}</span>
+      <span class="es-fly es-fly--b" aria-hidden="true">${ppobIcon('inet', 40)}</span>
+      <span class="es-fly es-fly--c" aria-hidden="true">${ui('game', 40)}</span>
+      <span class="es-fly es-fly--d" aria-hidden="true">${ppobIcon('ewallet', 40)}</span>
     </div>
   </div></section>
 

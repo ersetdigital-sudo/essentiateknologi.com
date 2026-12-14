@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${baloo.variable} ${nunito.variable}`}>
       <body>
         {children}
-        <Script src="/essentiateknologi.js?v=1" strategy="afterInteractive" />
+        <Script src="/essentiateknologi.js?v=2" strategy="afterInteractive" />
       </body>
     </html>
   );
